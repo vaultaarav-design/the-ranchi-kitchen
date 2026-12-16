@@ -1,394 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Ranchi Kitchen | The Real Taste of Jharkhand</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #121212;
-            color: #ffffff;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Header / Navbar */
-        header {
-            background: rgba(18, 18, 18, 0.95);
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-        }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 22px;
-            color: #ff4757;
-            font-weight: 700;
-        }
-
-        .partners-tag {
-            font-size: 13px;
-            color: #b2bec3;
-            background: rgba(255, 255, 255, 0.08);
-            padding: 6px 15px;
-            border-radius: 20px;
-        }
-
-        .partners-tag span {
-            color: #ff4757;
-            font-weight: 600;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, rgba(26,26,26,0.95) 0%, rgba(45,24,16,0.95) 100%), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=80') center/cover;
-            padding: 80px 20px 60px;
-            text-align: center;
-        }
-
-        .badge {
-            background-color: #ff4757;
-            color: white;
-            padding: 8px 22px;
-            font-size: 13px;
-            font-weight: 600;
-            border-radius: 50px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            display: inline-block;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
-        }
-
-        h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(36px, 6vw, 60px);
-            margin-bottom: 15px;
-            color: #f1f2f6;
-        }
-
-        h1 span {
-            color: #ff4757;
-        }
-
-        .tagline {
-            font-size: clamp(16px, 2.5vw, 20px);
-            color: #dfe4ea;
-            margin-bottom: 30px;
-            font-weight: 300;
-            letter-spacing: 1px;
-        }
-
-        /* Services Grid */
-        .container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 40px 20px;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 28px;
-            margin-bottom: 30px;
-            text-align: center;
-            color: #f1f2f6;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-            margin-bottom: 50px;
-        }
-
-        .service-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 30px 20px;
-            border-radius: 12px;
-            backdrop-filter: blur(10px);
-            text-align: center;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-5px);
-            border-color: #ff4757;
-        }
-
-        .service-card i {
-            font-size: 32px;
-            color: #ff4757;
-            margin-bottom: 15px;
-        }
-
-        .service-card h3 {
-            font-size: 18px;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        .service-card p {
-            font-size: 14px;
-            color: #b2bec3;
-        }
-
-        /* Menu Highlights Section */
-        .menu-section {
-            background: rgba(0, 0, 0, 0.3);
-            padding: 50px 20px;
-            border-radius: 16px;
-            margin-bottom: 50px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-
-        .menu-item {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 4px solid #ff4757;
-        }
-
-        .menu-item h4 {
-            font-size: 16px;
-            margin-bottom: 6px;
-            color: #fff;
-        }
-
-        .menu-item p {
-            font-size: 13px;
-            color: #b2bec3;
-        }
-
-        /* Party & Events Gallery Section */
-        .gallery-section {
-            margin-bottom: 50px;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .gallery-card {
-            position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            height: 250px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-        }
-
-        .gallery-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .gallery-card:hover img {
-            transform: scale(1.08);
-        }
-
-        .gallery-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-            padding: 20px;
-            text-align: left;
-        }
-
-        .gallery-overlay h5 {
-            font-size: 16px;
-            color: #fff;
-            margin-bottom: 4px;
-        }
-
-        .gallery-overlay p {
-            font-size: 12px;
-            color: #ff4757;
-            font-weight: 500;
-        }
-
-        /* Delivery Partners Footer Strip */
-        .partners-strip {
-            background: rgba(255, 255, 255, 0.04);
-            padding: 30px 20px;
-            border-radius: 12px;
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .partner-logos {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            margin-top: 15px;
-            flex-wrap: wrap;
-        }
-
-        .partner-tag {
-            background: #ffffff;
-            color: #2f3640;
-            padding: 10px 25px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .partner-tag.swiggy { color: #fc8019; }
-        .partner-tag.zomato { color: #cb202d; }
-
-        footer {
-            text-align: center;
-            font-size: 13px;
-            color: #718093;
-            padding: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Ranchi Kitchen | Real Taste of Jharkhand</title>
+  <meta name="description" content="The Ranchi Kitchen - cloud kitchen and event catering in Ranchi, Jharkhand.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="logo">The Ranchi Kitchen</div>
-        <div class="partners-tag">Founders: <span>Samresh Giri & Aarav</span></div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="badge">Grand Opening Coming Soon</div>
-        <h1>The Ranchi Kitchen</h1>
-        <p class="tagline">The Real Taste of Jharkhand — Authentic Flavors to Your Doorstep!</p>
-    </section>
-
-    <div class="container">
-
-        <!-- Services Offered -->
-        <h2 class="section-title">Our Services</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <i class="fa-solid fa-utensils"></i>
-                <h3>Direct Online Ordering</h3>
-                <p>Order fresh, homely meals directly from our website for fast delivery in Ranchi.</p>
-            </div>
-            
-            <div class="service-card">
-                <i class="fa-solid fa-champagne-glasses"></i>
-                <h3>Catering & Private Parties</h3>
-                <p>Specialized catering for outdoor events, beach parties, birthdays, and private functions.</p>
-            </div>
-
-            <div class="service-card">
-                <i class="fa-solid fa-motorcycle"></i>
-                <h3>Quick Home Delivery</h3>
-                <p>Enjoy your favorite non-veg and veg delicacies hot and fresh straight to your location.</p>
-            </div>
-        </div>
-
-        <!-- Menu Highlights -->
-        <div class="menu-section">
-            <h2 class="section-title" style="margin-bottom: 20px;">Signature Menu Highlights</h2>
-            <p style="text-align: center; color: #b2bec3; margin-bottom: 30px; font-size: 14px;">Prepared with authentic spices and traditional local recipes</p>
-            
-            <div class="menu-grid">
-                <div class="menu-item">
-                    <h4>Jharkhandi Specials</h4>
-                    <p>Authentic Dhuska, Chilka Roti & Traditional Litti Chokha</p>
-                </div>
-                <div class="menu-item">
-                    <h4>Mutton & Fish Delicacies</h4>
-                    <p>Desi-style Spicy Mutton Curry & River Fish Special</p>
-                </div>
-                <div class="menu-item">
-                    <h4>Chicken & Egg Specialties</h4>
-                    <p>Tender Chicken Curry, Handi Chicken & Egg Masala</p>
-                </div>
-                <div class="menu-item">
-                    <h4>Chinese & Starters</h4>
-                    <p>Wok-tossed Chinese noodles, fried rice & spicy starters</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Private Party & Outdoor Vibes Gallery -->
-        <div class="gallery-section">
-            <h2 class="section-title">Parties, Events & Outdoor Catering</h2>
-            <div class="gallery-grid">
-                <div class="gallery-card">
-                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="Private Party">
-                    <div class="gallery-overlay">
-                        <h5>Private & Celebration Parties</h5>
-                        <p>Customized Menu & Live Counters</p>
-                    </div>
-                </div>
-
-                <div class="gallery-card">
-                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Beach Party">
-                    <div class="gallery-overlay">
-                        <h5>Outdoor & Beach Gatherings</h5>
-                        <p>Vibrant Food & Catering Experience</p>
-                    </div>
-                </div>
-
-                <div class="gallery-card">
-                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Grand Events">
-                    <div class="gallery-overlay">
-                        <h5>Catering & Functions</h5>
-                        <p>Professional Service for All Occasions</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Delivery Partners Strip -->
-        <div class="partners-strip">
-            <h4 style="font-size: 15px; color: #b2bec3; text-transform: uppercase; letter-spacing: 1px;">Our Delivery Partners</h4>
-            <div class="partner-logos">
-                <div class="partner-tag swiggy">
-                    <i class="fa-solid fa-bag-shopping"></i> Swiggy
-                </div>
-                <div class="partner-tag zomato">
-                    <i class="fa-solid fa-utensils"></i> Zomato
-                </div>
-            </div>
-        </div>
-
+  <!-- ===== LOADING SCREEN (shows the logo first, then everything blurs and "LOADING" keeps running) ===== -->
+  <div id="loader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="logo-wrap">
+      <img src="assets/logo.svg" alt="The Ranchi Kitchen - Real Taste of Jharkhand" class="logo">
     </div>
 
-    <footer>
-        © 2026 The Ranchi Kitchen (`theranchikitchen.com`). All Rights Reserved.
-    </footer>
+    <div class="loading-box">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="loading-word" aria-hidden="true">
+        <span>L</span><span>O</span><span>A</span><span>D</span><span>I</span><span>N</span><span>G</span>
+        <span class="dots"><i>.</i><i>.</i><i>.</i></span>
+      </p>
+      <div class="bar" aria-hidden="true"><div class="bar-fill"></div></div>
+      <p class="loading-msg" id="loadingMsg">Preparing something delicious</p>
+    </div>
+  </div>
 
+  <!-- ===== WEBSITE (stays hidden behind the blur while loading) ===== -->
+  <div id="site" aria-hidden="true">
+    <header class="nav">
+      <a class="brand" href="#top">THE <b>RANCHI KITCHEN</b></a>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#catering">Catering</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+      <p class="eyebrow">Cloud Kitchen &nbsp;|&nbsp; Event Catering</p>
+      <h1>Real Taste of <span>Jharkhand</span></h1>
+      <p class="lead">Litti Chokha, Dhuska, Biryani, Chinese, Pizza and more - cooked fresh in Ranchi and delivered to your door.</p>
+      <div class="cta">
+        <a class="btn" href="#menu">View Menu</a>
+        <a class="btn ghost" href="#contact">Order Now</a>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <h2>Our Menu</h2>
+      <div class="grid">
+        <article class="card"><img src="assets/litti-chokha.jpg" alt="Litti Chokha"><h3>Litti Chokha</h3><p>Jharkhand Special</p></article>
+        <article class="card"><img src="assets/chicken-chawal.jpg" alt="Chicken Chawal"><h3>Chicken Chawal</h3><p>Indian Food</p></article>
+        <article class="card"><img src="assets/biryani.jpg" alt="Chicken Biryani"><h3>Chicken Biryani</h3><p>Biryani</p></article>
+        <article class="card"><img src="assets/chowmin.jpg" alt="Chicken Chowmin"><h3>Chicken Chowmin</h3><p>Chinese</p></article>
+        <article class="card"><img src="assets/pizza.jpg" alt="Pizza"><h3>Pizza</h3><p>Veg and Non-Veg</p></article>
+        <article class="card"><img src="assets/burger.jpg" alt="Burger"><h3>Burger</h3><p>Rolls and Burger</p></article>
+      </div>
+    </section>
+
+    <section class="section band" id="catering">
+      <h2>Food and Catering for Every Occasion</h2>
+      <ul class="chips">
+        <li>Birthday Parties</li><li>Weddings</li><li>Engagement and Anniversary</li>
+        <li>Corporate Events</li><li>Private Parties</li><li>Banquet and Hall Events</li>
+      </ul>
+      <p class="lead">South Indian? Rajasthani? Any cuisine - cooked by a special chef from that very region.</p>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+      <p class="lead">Madhukam Road, Near Ground, Ratu Road, Ranchi, Jharkhand - 834005</p>
+      <p class="lead"><b>+91 74629 30244</b></p>
+    </section>
+
+    <footer class="foot">&copy; The Ranchi Kitchen</footer>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
