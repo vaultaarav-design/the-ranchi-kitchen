@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard | The Ranchi Kitchen</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0C3327">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/dash.css"></head>
+<body class="dash">
+<div id="gate" class="gate"><div class="formcard" style="width:min(440px,92vw)"><img src="/assets/logo-stacked.svg" alt="" style="width:120px;margin:0 auto 10px"><h2 class="center" style="margin-bottom:6px">Staff &amp; Owner Login</h2><p class="center muted small" style="margin-bottom:14px">Dashboard sirf staff ke liye hai.</p><div id="gbox"></div></div></div>
+<div id="app" hidden>
+  <aside class="side" id="side"><div class="side-top"><img src="/assets/logo-h.svg" alt="The Ranchi Kitchen"></div><nav id="snav"></nav>
+    <div class="side-me"><div class="av" id="av"></div><div><b id="meName"></b><small id="meRole"></small></div></div>
+    <button class="side-out" id="logout">Logout</button></aside>
+  <div class="side-bg" id="sbg"></div>
+  <div class="main"><header class="top"><button class="menu-btn" id="mbtn" aria-label="Menu"><span></span><span></span><span></span></button><h1 id="ttl">Overview</h1>
+    <div class="top-r"><button class="snd" id="snd" title="New order sound">Sound on</button><label class="sw" id="shopSw" title="Kitchen open / closed" hidden><input type="checkbox" id="shopTg"><i></i><span id="shopLb">Kitchen open</span></label><a class="btn btn-ghost sm site-link" href="/" target="_blank">View website</a></div></header>
+    <main id="view" class="view" tabindex="-1"></main></div>
+</div>
+<script src="/js/common.js"></script><script src="/js/dash.js"></script></body></html>
